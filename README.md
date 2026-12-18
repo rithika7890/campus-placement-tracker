@@ -213,7 +213,7 @@ The API smoke tests create, update, and delete a test record. Use a development 
 - No email field, so no email validation.
 - PUT replaces all editable fields rather than patching a subset.
 - Dates are treated as calendar dates in UTC; there is no time-of-day or reminder feature.
-- Automated tests cover validation logic only; the API and UI checks are the scripted/manual ones above.
+- Automated coverage includes 10 validator unit tests and 22 API smoke     tests; frontend functionality was also checked manually.; the API and UI checks are the scripted/manual ones above.
 - Not yet deployed; deployment would need `VITE_API_URL` and `CLIENT_URL` set.
 
 ## Code0 AI development experience
