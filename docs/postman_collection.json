@@ -1,0 +1,491 @@
+{
+  "info": {
+    "name": "Campus Placement Tracker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Create application (valid)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('id', pm.response.json().data._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"Frigga Cloud Labs\",\n  \"jobRole\": \"Software Developer Intern\",\n  \"location\": \"Hyderabad\",\n  \"applicationDate\": \"2026-12-01\",\n  \"deadline\": \"2026-12-20\",\n  \"status\": \"Applied\",\n  \"notes\": \"Postman test\"\n}"
+        },
+        "url": "{{baseUrl}}/applications"
+      }
+    },
+    {
+      "name": "Create application (empty body -> 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/applications"
+      }
+    },
+    {
+      "name": "Create application (bad date -> 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"Frigga Cloud Labs\",\n  \"jobRole\": \"Software Developer Intern\",\n  \"location\": \"Hyderabad\",\n  \"applicationDate\": \"2026-02-31\",\n  \"deadline\": \"2026-12-20\",\n  \"status\": \"Applied\",\n  \"notes\": \"Postman test\"\n}"
+        },
+        "url": "{{baseUrl}}/applications"
+      }
+    },
+    {
+      "name": "Create application (deadline before date -> 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"Frigga Cloud Labs\",\n  \"jobRole\": \"Software Developer Intern\",\n  \"location\": \"Hyderabad\",\n  \"applicationDate\": \"2026-12-01\",\n  \"deadline\": \"2026-11-01\",\n  \"status\": \"Applied\",\n  \"notes\": \"Postman test\"\n}"
+        },
+        "url": "{{baseUrl}}/applications"
+      }
+    },
+    {
+      "name": "Create application (bad status -> 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"Frigga Cloud Labs\",\n  \"jobRole\": \"Software Developer Intern\",\n  \"location\": \"Hyderabad\",\n  \"applicationDate\": \"2026-12-01\",\n  \"deadline\": \"2026-12-20\",\n  \"status\": \"Maybe\",\n  \"notes\": \"Postman test\"\n}"
+        },
+        "url": "{{baseUrl}}/applications"
+      }
+    },
+    {
+      "name": "Create application (malformed JSON -> 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{bad json"
+        },
+        "url": "{{baseUrl}}/applications"
+      }
+    },
+    {
+      "name": "List all",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/applications"
+      }
+    },
+    {
+      "name": "Search + filter + sort",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/applications?search=frigga&status=Applied&sort=oldest"
+      }
+    },
+    {
+      "name": "Invalid status filter -> 400",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/applications?status=Bogus"
+      }
+    },
+    {
+      "name": "Stats",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/applications/stats"
+      }
+    },
+    {
+      "name": "Update (valid)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"Frigga Cloud Labs\",\n  \"jobRole\": \"Software Developer Intern\",\n  \"location\": \"Hyderabad\",\n  \"applicationDate\": \"2026-12-01\",\n  \"deadline\": \"2026-12-20\",\n  \"status\": \"Interview\",\n  \"notes\": \"Postman test\"\n}"
+        },
+        "url": "{{baseUrl}}/applications/{{id}}"
+      }
+    },
+    {
+      "name": "Update (invalid body -> 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"\",\n  \"jobRole\": \"Software Developer Intern\",\n  \"location\": \"Hyderabad\",\n  \"applicationDate\": \"2026-12-01\",\n  \"deadline\": \"2026-12-20\",\n  \"status\": \"Applied\",\n  \"notes\": \"Postman test\"\n}"
+        },
+        "url": "{{baseUrl}}/applications/{{id}}"
+      }
+    },
+    {
+      "name": "Update (malformed id -> 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"Frigga Cloud Labs\",\n  \"jobRole\": \"Software Developer Intern\",\n  \"location\": \"Hyderabad\",\n  \"applicationDate\": \"2026-12-01\",\n  \"deadline\": \"2026-12-20\",\n  \"status\": \"Applied\",\n  \"notes\": \"Postman test\"\n}"
+        },
+        "url": "{{baseUrl}}/applications/abc"
+      }
+    },
+    {
+      "name": "Update (unknown id -> 404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"Frigga Cloud Labs\",\n  \"jobRole\": \"Software Developer Intern\",\n  \"location\": \"Hyderabad\",\n  \"applicationDate\": \"2026-12-01\",\n  \"deadline\": \"2026-12-20\",\n  \"status\": \"Applied\",\n  \"notes\": \"Postman test\"\n}"
+        },
+        "url": "{{baseUrl}}/applications/507f1f77bcf86cd799439011"
+      }
+    },
+    {
+      "name": "Delete",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/applications/{{id}}"
+      }
+    },
+    {
+      "name": "Delete again -> 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/applications/{{id}}"
+      }
+    },
+    {
+      "name": "Unknown route -> 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/nope"
+      }
+    }
+  ]
+}
